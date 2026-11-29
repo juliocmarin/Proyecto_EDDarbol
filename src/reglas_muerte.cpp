@@ -14,3 +14,20 @@ Nodo* primerLibre(Nodo* raiz, bool incluirRaiz) {
     if (enIzq != NULL) return enIzq;
     return primerLibre(raiz->der, true);
 }
+Nodo* sucesorBasico(Nodo* base) {
+    if (base == NULL) return NULL;
+
+    
+    Nodo* elegido = primerLibre(base, false);
+    if (elegido != NULL) return elegido;
+
+    Nodo* padre = base->padre;
+    if (padre == NULL) return NULL;   
+    
+    elegido = primerLibre(hermano(base), true);
+    if (elegido != NULL) return elegido;
+
+    
+    if (padre->padre == NULL) return NULL;
+    return primerLibre(hermano(padre), true);
+}
