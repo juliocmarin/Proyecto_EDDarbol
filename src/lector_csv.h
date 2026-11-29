@@ -3,7 +3,6 @@
 
 #include "arbol.h"
 
-
 bool cargarCsv(const char* ruta, Arbol& arbol);
 
 #endif

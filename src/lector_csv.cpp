@@ -18,7 +18,7 @@ struct Pendiente {
     Pendiente* sig;
 };
 
-// parte la linea por las comas, devuelve cuantos campos encontro
+
 int separarCampos(char* linea, char campos[][TAM_CAMPO]) {
     int cantidad = 0;
     int pos = 0;
@@ -37,8 +37,7 @@ int separarCampos(char* linea, char campos[][TAM_CAMPO]) {
     return cantidad;
 }
 
-// Convierte una linea en un nodo. Si algo esta mal devuelve NULL y deja
-// el motivo en "error".
+
 Nodo* leerNodo(char* linea, const char*& error) {
     char c[NUM_CAMPOS][TAM_CAMPO];
 
@@ -116,6 +115,9 @@ bool cargarCsv(const char* ruta, Arbol& arbol) {
     }
     archivo.close();
 
+    // 2) pasar los pendientes al arbol. Siempre se toma la primera linea del
+    // archivo cuyo jefe ya esta en el arbol, asi el primer sucesor (izq) es
+    // el que aparece primero en el csv aunque venga desordenado.
     while (cabeza != NULL) {
         Pendiente* anterior = NULL;
         Pendiente* actual = cabeza;
@@ -143,13 +145,13 @@ bool cargarCsv(const char* ruta, Arbol& arbol) {
             delete n;
         }
 
-        // sacar el pendiente de la lista
+        
         if (anterior != NULL) anterior->sig = actual->sig;
         else cabeza = actual->sig;
         delete actual;
     }
 
-    // 3) lo que sobro es porque su jefe nunca aparecio
+    
     while (cabeza != NULL) {
         cerr << "  [linea " << cabeza->linea << "] el jefe " << cabeza->nodo->idJefe
              << " no existe (se omite)" << endl;
