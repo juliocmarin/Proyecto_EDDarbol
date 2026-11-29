@@ -8,3 +8,7 @@ bool esCandidato(Nodo* n);
 
 
 Nodo* primerLibre(Nodo* raiz, bool incluirRaiz);
+
+Nodo* sucesorBasico(Nodo* base);
+
+#endif
